@@ -264,6 +264,26 @@ hr.rule { border: 0; border-top: 1px solid var(--line); max-width: 980px; margin
 .card .btn { display: block; width: 142px; margin: 0 auto; }
 .reel { max-width: 750px; margin: 0 auto 60px; }
 
+/* Testimonials (Coordinating page) */
+.testimonials { margin: 0 0 70px; }
+.testimonials h2 { text-align: center; font-weight: 300; font-size: 20px; letter-spacing: 0.2em; margin-bottom: 28px; }
+.quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.quote {
+  margin: 0; display: flex; flex-direction: column;
+  background: var(--bg-raised); border-top: 2px solid var(--accent); padding: 26px 26px 24px;
+}
+.quote::before {
+  content: "\201C"; font-family: "Playfair Display", Georgia, serif; font-size: 64px; line-height: 0.6;
+  color: var(--accent); height: 30px; margin-bottom: 6px;
+}
+.quote blockquote { margin: 0 0 22px; font-size: 15px; line-height: 1.7; font-style: italic; }
+.quote figcaption { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line); }
+.quote .who { display: block; font-family: var(--font-display); font-weight: 500; font-size: 17px; letter-spacing: 0.02em; }
+.quote .role { display: block; color: var(--muted); font-size: 14px; }
+/* exactly two quotes: a centred pair the same width as two of the three columns */
+.quotes:has(> .quote:nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); max-width: calc((100% - 44px) * 2 / 3 + 22px); margin: 0 auto; }
+@media (max-width: 900px) { .quotes, .quotes:has(> .quote:nth-child(2):last-child) { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; } }
+
 .credit-table { width: 100%; border-collapse: collapse; margin: 0 0 50px; }
 .credit-table th { text-align: left; font-weight: 400; font-size: 16px; letter-spacing: 0.04em; padding: 0 16px 18px 0; border-bottom: 1px solid var(--line); }
 .credit-table td { padding: 11px 16px 11px 0; vertical-align: top; border-bottom: 1px solid #1f1f1f; }
