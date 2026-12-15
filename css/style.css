@@ -282,7 +282,9 @@ hr.rule { border: 0; border-top: 1px solid var(--line); max-width: 980px; margin
 .quote .role { display: block; color: var(--muted); font-size: 14px; }
 /* exactly two quotes: a centred pair the same width as two of the three columns */
 .quotes:has(> .quote:nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); max-width: calc((100% - 44px) * 2 / 3 + 22px); margin: 0 auto; }
-@media (max-width: 900px) { .quotes, .quotes:has(> .quote:nth-child(2):last-child) { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; } }
+/* exactly four quotes: two rows of two, full width */
+.quotes:has(> .quote:nth-child(4):last-child) { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 900px) { .quotes, .quotes:has(> .quote:nth-child(2):last-child), .quotes:has(> .quote:nth-child(4):last-child) { grid-template-columns: 1fr; max-width: 640px; margin: 0 auto; } }
 
 .credit-table { width: 100%; border-collapse: collapse; margin: 0 0 50px; }
 .credit-table th { text-align: left; font-weight: 400; font-size: 16px; letter-spacing: 0.04em; padding: 0 16px 18px 0; border-bottom: 1px solid var(--line); }
